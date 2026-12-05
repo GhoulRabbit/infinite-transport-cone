@@ -1,0 +1,163 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}\newcommand{\K}{\mathcal K}\newcommand{\B}{\mathcal B}
+\newcommand{\Cc}{\mathcal C}\newcommand{\Sc}{\mathcal S}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\sym}{\operatorname{Sym}}\newcommand{\ess}{\mathrm{ess}}
+\hypersetup{pdftitle={The infinite-dimensional limiting cone of quantum transport costs},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The infinite-dimensional limiting cone of quantum transport costs\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.} On an infinite-dimensional separable Hilbert space the operator-norm limiting cone of quantum transport costs consists of the adjoint-symmetric elements in the norm-closed cone of positive product operators. Orthogonal rank-one edges generate exactly its compact part in norm, and the optimal error for every element is its essential norm. For every Schatten order strictly greater than one these edges are dense in the corresponding Schatten part of the cone. In trace norm an overlap condition survives. An aligned pure product has trace-norm distance one from the edge cone despite having operator-norm distance zero. The main construction separates two arbitrary projections into orthogonal ranges on repeated copies of their joint support, and averages away the extra components.
+
+\smallskip\noindent\textit{Keywords.} Quantum optimal transport, separable positive operators, Schatten ideals, operator norm, trace norm, pairs of projections.
+
+\section{An edge that changes its status}
+If $u,v$ are orthogonal unit vectors, the quantum transport edge between them is
+\[
+     E_{uv}=P_u\otimes\overline P_v+P_v\otimes\overline P_u ,
+\]
+where $P_u$ denotes the orthogonal projection onto $\C u$. In finite dimension positive combinations of such edges give the entire limiting cone of Bunth, Pitrik, Titkos and Virosztek \cite{bptv,anon}. The aligned product $P_u\otimes\overline P_u$ is excluded: its expectation at the vectorized identity is one, while every edge has expectation zero there. On an infinite-dimensional system the identity has no Hilbert--Schmidt vector. What condition takes its place?
+
+Open question 4 in \cite{anon} asks whether the operator-norm closure of the edge cone still gives the endpoint. A pair of infinite-rank spectral projections already exhibits the dimensional obstruction: a finite sum of rank-one edges is compact. We identify the full endpoint, compute the exact cost of restricting to rank-one edges, and determine the topology in which the finite-dimensional overlap condition persists.
+
+Let $H$ be an infinite-dimensional separable complex Hilbert space, $\overline H$ its conjugate, and $\mathscr H=H\otimes\overline H$. On $\mathscr H$ let $J$ be the conjugate-linear isometric involution $x\otimes\bar y\mapsto y\otimes\bar x$. Write $\sym(T)=(T+JTJ)/2$. For $r>0$, $\Cc_r$ is the cone of finite sums of
+\[
+       G_r(A)=|A\otimes I-I\otimes\overline A|^r
+\]
+over self-adjoint operators $A$ of finite spectrum. In the definition of \cite[Eq.~(28)]{bptv}, $T\in\Cc_\infty$ when $\operatorname{dist}(T,\Cc_r)\to0$ in operator norm as $r\to\infty$. This is a norm-closed cone: each distance is $1$-Lipschitz, and positive multiples and sums of approximants at the same $r$ stay in $\Cc_r$.
+
+Define $\mathrm{Sep}_{\|\cdot\|}$ to be the operator-norm closure in $\B(\mathscr H)$ of finite sums of $A\otimes\overline B$ with $A,B\in\B(H)$ positive. This specifies the topology for bounded operators; the usual separability of density operators uses trace norm \cite{hsw}. Let $\mathscr E=\cone\{E_{uv}:u\perp v,\ \|u\|=\|v\|=1\}$, using finite sums and nonnegative coefficients.
+
+\begin{theorem}\label{thm:main}
+One has
+\[
+     \Cc_\infty=\{T\in\mathrm{Sep}_{\|\cdot\|}:JTJ=T\}.
+\]
+For every $T\in\Cc_\infty$,
+\[
+     \operatorname{dist}_{\|\cdot\|}(T,\mathscr E)=\|T\|_{\ess},
+     \qquad \overline{\mathscr E}^{\|\cdot\|}
+                   =\Cc_\infty\cap\K(\mathscr H).
+\]
+Here the essential norm is the distance to all compact operators. In particular the identity on $\mathscr H$ belongs to $\Cc_\infty$ and has distance one from $\mathscr E$.
+\end{theorem}
+
+\section{Edges between spectral subspaces}
+For orthogonal projections $P,Q$ write $E(P,Q)=P\otimes\overline Q+Q\otimes\overline P$. In this notation the subspaces may have any rank. The spectral decomposition $A=\sum_i\lambda_i P_i$ gives
+\[
+       G_r(A)=\sum_{i<j}|\lambda_i-\lambda_j|^r E(P_i,P_j).
+\]
+Conversely put $A=(P-Q)/2$. On the $P,Q$ cross blocks the spectral gap is one. On a cross block involving $I-P-Q$ it is $1/2$, and within a block it is zero. Hence $\|G_r(A)-E(P,Q)\|\leq 2^{-r}$. This is the spectral midpoint construction of \cite[Prop.~15]{bptv}, recalled in \cite[Thm.~8.1]{anon}. We obtain
+\begin{equation}\label{eq:block}
+   \Cc_\infty=\overline{\cone\{E(P,Q): P,Q\text{ projections},\ PQ=0\}}^{\|\cdot\|}.
+\end{equation}
+Every block edge is adjoint-symmetric and separable in the stated norm sense. The substance of the converse is that for bounded positive products we can remove the orthogonality restriction in \eqref{eq:block}.
+
+\section{Separating arbitrary projections}
+\begin{lemma}\label{lem:lift}
+Let $M\subset H$ be a closed subspace for which $M^\perp$ contains countably many mutually orthogonal copies of $M$. Denote the inclusion $M\to H$ by $i$. If $P,Q$ are projections on $M$, the symmetrized product of $iPi^*$ and $iQi^*$ on $\mathscr H$ belongs to $\Cc_\infty$, with no restriction on $PQ$. For rank-one $P,Q$ the approximation uses rank-one orthogonal edges and converges in every Schatten norm $\|\cdot\|_a$, $1<a<\infty$.
+\end{lemma}
+\begin{proof}
+Choose isometries $v_j:M\to M^\perp$ with pairwise orthogonal ranges. The maps $L_j=(i+v_j)/\sqrt2$ and $R_j=(i-v_j)/\sqrt2$ are isometries with $L_j^*R_j=0$. Thus $L_jPL_j^*$ and $R_jQR_j^*$ are orthogonal projections, irrespective of the original ranges.
+
+Here are estimates before symmetrization. Put $T=P\otimes\overline Q$ on $M\otimes\overline M$, $K=i\otimes\bar i$, and set
+\[
+   D_j=-i\otimes\bar v_j+v_j\otimes\bar i-v_j\otimes\bar v_j.
+\]
+Then $2(L_j\otimes\overline R_j)=K+D_j$. The three terms in $D_j$ have mutually orthogonal ranges. The ranges for distinct $j$ are also mutually orthogonal. In particular $D_j^*D_j=3I$ and $D_j^*D_l=0$ for $j\ne l$. Compare $KTK^*$ with
+\[
+       T_N=\frac1N\sum_{j=1}^N(K+D_j)T(K+D_j)^* .
+\]
+The two cross terms have combined norm at most $2\sqrt{3/N}\|T\|$, since $\|\sum_{j\leq N}D_j\|=\sqrt{3N}$. The last term is a direct sum of $N$ isometric copies of $3T/N$, so its norm is $3\|T\|/N$. Hence $T_N\to KTK^*$ in norm. Its symmetrization is a nonnegative sum of the block edges just constructed. Applying the contraction $\sym$ to the limit proves the first claim.
+
+For $T$ in Schatten class $\Sc_a$, the cross terms have combined $a$-norm at most $2\sqrt{3/N}\|T\|_a$ by the ideal inequality. The direct sum has $a$-norm $3N^{1/a-1}\|T\|_a$. If $P,Q$ have rank one, every summand after symmetrization belongs to $\mathscr E$. Both bounds tend to zero for $a>1$.
+\end{proof}
+
+We next give the reducing subspaces that place every pair of projections within reach of the lemma. This is an elementary part of the two-projections theory \cite{halmos}.
+\begin{lemma}\label{lem:reduce}
+For any two orthogonal projections $P,Q$ on $H$ (the two ranges may overlap), there is an orthogonal decomposition $H=H_1\oplus H_2\oplus H_3$ into infinite-dimensional subspaces reducing both $P$ and $Q$.
+\end{lemma}
+\begin{proof}
+The operator $D=(P-Q)^2=P+Q-PQ-QP$ commutes with $P,Q$ by multiplication. If its spectrum is infinite, choose infinitely many pairwise disjoint open intervals with nonzero spectral projection: one may center them on a sequence of distinct spectral points converging monotonically to a limit, omitting the limit point. Split the intervals into three infinite subsequences, and distribute the remaining spectral projection to one of the three subspaces. Each resulting subspace reduces $P,Q$ and has infinite dimension.
+
+If $D$ has finite spectrum, one eigenspace is infinite-dimensional. On an eigenspace with eigenvalue $\lambda$, the identity $QP=P+Q-\lambda I-PQ$, together with $P^2=P$ and $Q^2=Q$, makes $\operatorname{span}\{I,P,Q,PQ\}$ a finite-dimensional algebra. For example $PQP=(1-\lambda)P$ and $QPQ=(1-\lambda)Q$. The cyclic space generated by any vector there is finite-dimensional and reduces $P,Q$, since they are self-adjoint. Choose successive nonzero such spaces in orthogonal complements and distribute them among three infinite subsequences. The orthogonal complement of their sum also reduces both projections and may be assigned to the first subspace, along with the other eigenspaces.
+\end{proof}
+
+\begin{proof}[Proof of the cone identity in Theorem~\ref{thm:main}]
+For arbitrary projections $P,Q$ apply Lemma~\ref{lem:reduce} and write $P=\sum_{i=1}^3 P_i$, $Q=\sum_{i=1}^3 Q_i$ for their restrictions extended by zero. Terms with different indices already have orthogonal ranges. For coincident indices, $H_i^\perp$ contains countably many orthogonal copies of $H_i$ by separability and infinite dimension. Lemma~\ref{lem:lift} puts their symmetrized products in $\Cc_\infty$. Adding proves that $\sym(P\otimes\overline Q)\in\Cc_\infty$ for every pair.
+
+Spectral step approximation in norm writes each bounded positive operator as a limit of finite nonnegative combinations of projections. It follows that $\sym(A\otimes\overline B)\in\Cc_\infty$ for all bounded positive $A,B$. If $T\in\mathrm{Sep}_{\|\cdot\|}$ and $JTJ=T$, symmetrize its approximating sums and use norm closure. The reverse inclusion follows from \eqref{eq:block}.
+\end{proof}
+
+\section{The best error for finite sums of rank-one edges}
+\begin{proof}[Proof of the distance formula in Theorem~\ref{thm:main}]
+Compactness of the finite edge sums gives the lower bound. First let $D$ be a finite positive combination of the block edges in \eqref{eq:block}. For each constituent pair choose finite-rank subprojections increasing strongly to the two projections. Replacing the projections by these subprojections gives $0\leq D_m\uparrow D$ strongly. Each $D_m$ is in $\mathscr E$, as is seen by expanding the two subprojections in orthonormal bases of their orthogonal ranges.
+
+Given $\epsilon>0$, choose a finite-rank projection $F$ on $\mathscr H$ such that
+$\|F^\perp D F^\perp\|\leq\|D\|_{\ess}+\epsilon$. Indeed approximate $D$ to within $\|D\|_{\ess}+\epsilon$ by a finite-rank operator and take $F$ containing its range. For $B_m=D-D_m$, strong convergence gives $\|F B_m F\|\to0$. Also $0\leq F^\perp B_m F^\perp\leq F^\perp D F^\perp$. Every positive $B$ satisfies
+\[
+    \|B\|\leq\|FBF\|+\|F^\perp B F^\perp\|:
+\]
+apply the triangle inequality to $B^{1/2}x=B^{1/2}Fx+B^{1/2}F^\perp x$ and then scalar Cauchy--Schwarz. Thus $\limsup_m\|D-D_m\|\leq\|D\|_{\ess}+\epsilon$. Now let $\epsilon\downarrow0$. Both distance to $\mathscr E$ and essential norm are $1$-Lipschitz, so \eqref{eq:block} extends equality to every $T\in\Cc_\infty$. The essential norm vanishes exactly on compact operators. The aligned identity product $I\otimes\overline I$ belongs to the cone by its characterization and has essential norm one.
+\end{proof}
+
+\section{The boundary at trace norm}
+Write $\Sc_a(\mathscr H)$ for the Schatten ideal of order $a$. Fix any finite-rank projections $F_n$ on $H$ increasing strongly to the identity, and let $\Omega_n$ be the Hilbert--Schmidt vector of $F_n$. In an orthonormal basis $e_1,\ldots,e_m$ of its range this is $\sum_{i=1}^m e_i\otimes\overline e_i$.
+
+\begin{theorem}\label{thm:trace}
+For $1<a<\infty$, the $\Sc_a$-closure of $\mathscr E$ is $\Cc_\infty\cap\Sc_a$. Its trace-norm closure consists exactly of the $T\in\Cc_\infty\cap\Sc_1$ such that
+\[
+                    \langle\Omega_n,T\Omega_n\rangle\longrightarrow0 .
+\]
+Equivalently one may require just a subsequence tending to zero. The condition gives the same class for every such sequence of projections. For every unit vector $e\in H$,
+\[
+         P_e\otimes\overline P_e\in\Cc_\infty,\qquad
+         \operatorname{dist}_{\|\cdot\|_1}(P_e\otimes\overline P_e,\mathscr E)=1 .
+\]
+\end{theorem}
+\begin{proof}
+Let $T\in\Cc_\infty\cap\Sc_a$ and $T_n=(F_n\otimes\overline F_n)T(F_n\otimes\overline F_n)$. These compressions converge to $T$ in $\Sc_a$ for every $1\leq a<\infty$ by finite-rank approximation. Each compression is separable on a finite-dimensional tensor space by Theorem~\ref{thm:main}: compress a norm approximation by positive product sums. There the normalized product states form a compact set, their convex hull is compact, and the trace bounds the necessary coefficients; hence the separable cone is closed. Symmetrizing, one obtains an exact finite decomposition of $T_n$ into positive multiples of $\sym(P_u\otimes\overline P_v)$ with $u,v$ unit vectors in $F_nH$. For $a>1$ Lemma~\ref{lem:lift} approximates each product in $\Sc_a$ by elements of $\mathscr E$. The reverse inclusion follows because $\Sc_a$ convergence implies operator-norm convergence.
+
+For necessity in trace norm, set $h_n(T)=\langle\Omega_n,T\Omega_n\rangle$. On an orthogonal unit pair, $h_n(P_u\otimes\overline P_v)=|\langle u,F_n v\rangle|^2=|\langle (I-F_n)u,v\rangle|^2\leq\|(I-F_n)u\|^2$. Adding the two orientations gives, for every $D\in\mathscr E$,
+\[
+       h_n(D)\leq \tr\bigl(((I-F_n)\otimes I)D\bigr).
+\]
+For each fixed $n$ both sides are continuous in trace norm. If $D$ converges in trace norm to $T$, the same inequality holds for $T$. Its right side tends to zero by strong convergence of the uniformly bounded projections and trace-class approximation.
+
+For sufficiency write $T_n=\sum_j w_j\sym(P_{u_j}\otimes\overline P_{v_j})$ as above. The weights sum to $\tr T_n\leq\tr T$. Since $\Omega_n$ vectorizes the identity on $F_nH$,
+\[
+         h_n(T)=h_n(T_n)=\sum_j w_j|\langle u_j,v_j\rangle|^2 .
+\]
+For each pair choose a unit $v'_j\perp u_j$ by normalizing the orthogonal component of $v_j$, with any such vector when that component is zero. The pure-projection trace distance gives
+$\|P_{v_j}-P_{v'_j}\|_1=2|\langle u_j,v_j\rangle|$. This also follows by diagonalizing the difference on its two-dimensional support. Replacing $v_j$ by $v'_j$ and applying Cauchy--Schwarz gives
+\[
+       \operatorname{dist}_{\|\cdot\|_1}(T_n,\mathscr E)
+                  \leq 2\sqrt{(\tr T)\,h_n(T)} .
+\]
+Any subsequence on which $h_n(T)\to0$ now yields trace-norm approximation of $T$. Necessity holds for every sequence $F_n$, proving choice independence.
+
+Finally put $P=P_e\otimes\overline P_e$. Theorem~\ref{thm:main} puts $P$ in $\Cc_\infty$. For $u\perp v$, Bessel's inequality gives
+$|\langle e,u\rangle|^2|\langle e,v\rangle|^2\leq1/4$. Thus $\tr(PD)\leq(\tr D)/4$ for $D\in\mathscr E$. The contraction $2P-I$ has expectation one at $P$ and nonpositive trace pairing with every such $D$. Trace duality gives $\|P-D\|_1\geq1$. The choice $D=0$ attains equality.
+\end{proof}
+
+In the aligned example the relevant operator itself has rank one. The discrepancy comes from how the approximating edges distribute mass over new dimensions. In the construction of Lemma~\ref{lem:lift} the copies of the residual block each have weight $1/N$. Their largest singular value tends to zero while their total trace does not. This accounts for the two different answers within the same infinite-dimensional system.
+
+\paragraph{Acknowledgement.} Astra assisted with the orthogonal-range construction, the norm estimates, the literature search and preparation of the manuscript.
+\begin{thebibliography}{9}
+\bibitem{bptv} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, Eq.~(28) and Prop.~15, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}.
+\bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, 2026, Thm.~8.1 and \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{open question 4}, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
+\bibitem{halmos} P. R. Halmos, \emph{Two subspaces}, Trans. Amer. Math. Soc. \textbf{144} (1969), 381--389.
+\bibitem{hsw} A. S. Holevo, M. E. Shirokov and R. F. Werner, \emph{Separability and entanglement-breaking in infinite dimensions}, \href{https://arxiv.org/abs/quant-ph/0504204}{arXiv:quant-ph/0504204}.
+\end{thebibliography}
+\end{document}
