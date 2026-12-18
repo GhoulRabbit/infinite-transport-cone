@@ -1,11 +1,9 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
-\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\C}{\mathbb C}\newcommand{\K}{\mathcal K}\newcommand{\B}{\mathcal B}
@@ -13,12 +11,21 @@
 \newcommand{\tr}{\operatorname{Tr}}\newcommand{\cone}{\operatorname{cone}}
 \newcommand{\sym}{\operatorname{Sym}}\newcommand{\ess}{\mathrm{ess}}
 \hypersetup{pdftitle={The infinite-dimensional limiting cone of quantum transport costs},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries The infinite-dimensional limiting cone of quantum transport costs\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+{\fontsize{19bp}{23bp}\selectfont\bfseries The infinite-dimensional limiting cone\\ of quantum transport costs\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 6 December 2026
 \end{center}
-\noindent\textbf{Abstract.} On an infinite-dimensional separable Hilbert space the operator-norm limiting cone of quantum transport costs consists of the adjoint-symmetric elements in the norm-closed cone of positive product operators. Orthogonal rank-one edges generate exactly its compact part in norm, and the optimal error for every element is its essential norm. For every Schatten order strictly greater than one these edges are dense in the corresponding Schatten part of the cone. In trace norm an overlap condition survives. An aligned pure product has trace-norm distance one from the edge cone despite having operator-norm distance zero. The main construction separates two arbitrary projections into orthogonal ranges on repeated copies of their joint support, and averages away the extra components.
+\noindent\textbf{Abstract.}
+On an infinite-dimensional separable Hilbert space the operator-norm limiting cone of quantum transport costs consists of the adjoint-symmetric elements in the norm-closed cone of positive product operators. Orthogonal rank-one edges generate exactly its compact part in norm, and the optimal error for every element is its essential norm. For every Schatten order strictly greater than one these edges are dense in the corresponding Schatten part of the cone. In trace norm an overlap condition survives. An aligned pure product has trace-norm distance one from the edge cone despite having operator-norm distance zero. The main construction separates two arbitrary projections into orthogonal ranges on repeated copies of their joint support, and averages away the extra components.
 
 \smallskip\noindent\textit{Keywords.} Quantum optimal transport, separable positive operators, Schatten ideals, operator norm, trace norm, pairs of projections.
 
@@ -153,7 +160,8 @@ $|\langle e,u\rangle|^2|\langle e,v\rangle|^2\leq1/4$. Thus $\tr(PD)\leq(\tr D)/
 
 In the aligned example the relevant operator itself has rank one. The discrepancy comes from how the approximating edges distribute mass over new dimensions. In the construction of Lemma~\ref{lem:lift} the copies of the residual block each have weight $1/N$. Their largest singular value tends to zero while their total trace does not. This accounts for the two different answers within the same infinite-dimensional system.
 
-\paragraph{Acknowledgement.} Astra assisted with the orthogonal-range construction, the norm estimates, the literature search and preparation of the manuscript.
+\section*{Acknowledgment}
+Astra assisted with the orthogonal-range construction, the norm estimates, the literature search and preparation of the manuscript.
 \begin{thebibliography}{9}
 \bibitem{bptv} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, Eq.~(28) and Prop.~15, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}.
 \bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, 2026, Thm.~8.1 and \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{open question 4}, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
