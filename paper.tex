@@ -29,7 +29,7 @@ On an infinite-dimensional separable Hilbert space the operator-norm limiting co
 
 \smallskip\noindent\textit{Keywords.} Quantum optimal transport, separable positive operators, Schatten ideals, operator norm, trace norm, pairs of projections.
 
-\section{An edge that changes its status}
+\section{Quantum transport edges in infinite dimension}
 If $u,v$ are orthogonal unit vectors, the quantum transport edge between them is
 \[
      E_{uv}=P_u\otimes\overline P_v+P_v\otimes\overline P_u ,
@@ -71,7 +71,7 @@ Conversely put $A=(P-Q)/2$. On the $P,Q$ cross blocks the spectral gap is one. O
 \end{equation}
 Every block edge is adjoint-symmetric and separable in the stated norm sense. The substance of the converse is that for bounded positive products we can remove the orthogonality restriction in \eqref{eq:block}.
 
-\section{Separating arbitrary projections}
+\section{Separation of arbitrary projections}
 \begin{lemma}\label{lem:lift}
 Let $M\subset H$ be a closed subspace for which $M^\perp$ contains countably many mutually orthogonal copies of $M$. Denote the inclusion $M\to H$ by $i$. If $P,Q$ are projections on $M$, the symmetrized product of $iPi^*$ and $iQi^*$ on $\mathscr H$ belongs to $\Cc_\infty$, with no restriction on $PQ$. For rank-one $P,Q$ the approximation uses rank-one orthogonal edges and converges in every Schatten norm $\|\cdot\|_a$, $1<a<\infty$.
 \end{lemma}
@@ -107,7 +107,7 @@ For arbitrary projections $P,Q$ apply Lemma~\ref{lem:reduce} and write $P=\sum_{
 Spectral step approximation in norm writes each bounded positive operator as a limit of finite nonnegative combinations of projections. It follows that $\sym(A\otimes\overline B)\in\Cc_\infty$ for all bounded positive $A,B$. If $T\in\mathrm{Sep}_{\|\cdot\|}$ and $JTJ=T$, symmetrize its approximating sums and use norm closure. The reverse inclusion follows from \eqref{eq:block}.
 \end{proof}
 
-\section{The best error for finite sums of rank-one edges}
+\section{Optimal approximation by finite sums of rank-one edges}
 \begin{proof}[Proof of the distance formula in Theorem~\ref{thm:main}]
 Compactness of the finite edge sums gives the lower bound. First let $D$ be a finite positive combination of the block edges in \eqref{eq:block}. For each constituent pair choose finite-rank subprojections increasing strongly to the two projections. Replacing the projections by these subprojections gives $0\leq D_m\uparrow D$ strongly. Each $D_m$ is in $\mathscr E$, as is seen by expanding the two subprojections in orthonormal bases of their orthogonal ranges.
 
@@ -161,7 +161,8 @@ $|\langle e,u\rangle|^2|\langle e,v\rangle|^2\leq1/4$. Thus $\tr(PD)\leq(\tr D)/
 In the aligned example the relevant operator itself has rank one. The discrepancy comes from how the approximating edges distribute mass over new dimensions. In the construction of Lemma~\ref{lem:lift} the copies of the residual block each have weight $1/N$. Their largest singular value tends to zero while their total trace does not. This accounts for the two different answers within the same infinite-dimensional system.
 
 \section*{Acknowledgment}
-Astra assisted with the orthogonal-range construction, the norm estimates, the literature search and preparation of the manuscript.
+Astra, an AI assistant from OpenAI, assisted with the orthogonal-range construction, the norm estimates, the literature search and preparation of the manuscript.
+
 \begin{thebibliography}{9}
 \bibitem{bptv} G. Bunth, J. Pitrik, T. Titkos and D. Virosztek, \emph{Wasserstein distances and divergences of order $p$ by quantum channels}, Eq.~(28) and Prop.~15, \href{https://arxiv.org/abs/2501.08066}{arXiv:2501.08066}.
 \bibitem{anon} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, 2026, Thm.~8.1 and \href{https://www.evidencepress.org/releases/quantum-transport-cost-cones/}{open question 4}, \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
